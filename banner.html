@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Banner – AI in Execution</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Sans:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;overflow:hidden;}
+body{
+  background:linear-gradient(135deg,#020C1B 0%,#051830 25%,#0A2850 55%,#0D3070 80%,#061E48 100%);
+  font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+
+/* Circuit lines */
+.circuit-line{position:absolute;background:rgba(201,147,58,0.07);}
+.circuit-h{height:1px;width:120%;top:var(--top);left:-10%;animation:circuitFlow var(--cd) linear infinite var(--delay);}
+.circuit-v{width:1px;height:120%;left:var(--left);top:-10%;animation:circuitFlow var(--cd) linear infinite var(--delay);}
+@keyframes circuitFlow{0%{opacity:0;transform:translateX(-5%);}40%{opacity:1;}100%{opacity:0;transform:translateX(5%);}}
+
+/* Orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(45px);}
+.orb-1{width:500px;height:500px;background:radial-gradient(circle,rgba(44,184,163,0.22) 0%,transparent 60%);top:-160px;left:-160px;animation:orbDrift 8s ease-in-out infinite alternate;}
+.orb-2{width:420px;height:420px;background:radial-gradient(circle,rgba(201,147,58,0.28) 0%,transparent 60%);bottom:-110px;right:-110px;animation:orbDrift 10s ease-in-out infinite alternate-reverse;}
+.orb-3{width:320px;height:320px;background:radial-gradient(circle,rgba(80,120,255,0.16) 0%,transparent 60%);top:25%;right:8%;animation:orbDrift 6s ease-in-out infinite alternate;}
+@keyframes orbDrift{from{transform:scale(1) translate(0,0);opacity:0.55;}to{transform:scale(1.45) translate(28px,-18px);opacity:1;}}
+
+/* Particles */
+.pt{position:absolute;border-radius:50%;animation:ptFloat var(--pf) ease-in-out infinite alternate var(--pd);}
+@keyframes ptFloat{from{transform:translate(0,0) scale(1);opacity:0.35;}to{transform:translate(var(--tx),var(--ty)) scale(1.6);opacity:0.95;}}
+
+/* Data nodes */
+.dn{position:absolute;width:8px;height:8px;border-radius:50%;animation:dnFloat var(--nf) ease-in-out infinite alternate var(--nd);}
+.dn::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid currentColor;opacity:0.35;}
+@keyframes dnFloat{from{transform:translate(0,0);opacity:0.3;}to{transform:translate(var(--nx),var(--ny));opacity:0.8;}}
+
+/* Content */
+.content{position:relative;z-index:3;text-align:center;padding:48px 40px 44px;width:100%;}
+
+/* Logo ring */
+.logo-ring-wrap{display:flex;justify-content:center;margin-bottom:26px;animation:fsd 1s ease both;}
+.logo-ring{position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center;}
+.logo-ring::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0%,#2CB8A3 25%,#C9933A 50%,transparent 75%);animation:ringRot 3s linear infinite;}
+.logo-ring::after{content:'';position:absolute;inset:0;border-radius:50%;background:#051A30;}
+.logo-inner{position:relative;z-index:1;width:86px;height:86px;border-radius:50%;background:rgba(5,24,48,0.9);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.logo-inner img{width:66px;height:auto;animation:logoGlow 3s ease-in-out infinite alternate;}
+@keyframes ringRot{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes logoGlow{from{filter:drop-shadow(0 0 8px rgba(201,147,58,0.4));}to{filter:drop-shadow(0 0 22px rgba(201,147,58,0.9)) brightness(1.12);}}
+
+/* Divider */
+.divider{width:0;height:1.5px;background:linear-gradient(90deg,transparent,#2CB8A3,#C9933A,transparent);margin:0 auto 20px;animation:expandLine 1.4s 0.5s ease forwards;}
+@keyframes expandLine{to{width:100px;}}
+
+/* Eyebrow */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;color:#2CB8A3;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:16px;animation:fsd 1s 0.2s ease both;}
+.eyebrow::before,.eyebrow::after{content:'';width:18px;height:1px;background:#2CB8A3;opacity:0.5;}
+
+/* Title */
+.title{font-family:'Cormorant Garamond',serif;font-size:62px;font-weight:600;line-height:0.95;color:#FFFFFF;letter-spacing:-0.01em;animation:fsd 1s 0.35s ease both;}
+.title .gold{color:#E8B96A;font-style:italic;}
+
+/* Title underline */
+.t-underline{width:0;height:2px;background:linear-gradient(90deg,#2CB8A3,#C9933A);margin:12px auto 0;animation:expandLine 1.2s 1s ease forwards;}
+
+/* Tags */
+.tags{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px;animation:fsd 1s 0.8s ease both;}
+.tag{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:0.11em;text-transform:uppercase;padding:5px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.55);background:rgba(255,255,255,0.04);animation:tagPulse 3s ease-in-out infinite;}
+.tag:nth-child(2){animation-delay:0.5s;border-color:rgba(44,184,163,0.3);color:rgba(44,184,163,0.8);}
+.tag:nth-child(3){animation-delay:1s;border-color:rgba(201,147,58,0.3);color:rgba(232,185,106,0.8);}
+@keyframes tagPulse{0%,100%{transform:translateY(0);}50%{transform:translateY(-2px);}}
+@keyframes fsd{from{opacity:0;transform:translateY(-18px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div class="circuit-line circuit-h" style="--top:16%;--cd:12s;--delay:0s;"></div>
+<div class="circuit-line circuit-h" style="--top:44%;--cd:9s;--delay:3s;opacity:0.5;"></div>
+<div class="circuit-line circuit-h" style="--top:77%;--cd:14s;--delay:1.5s;"></div>
+<div class="circuit-line circuit-v" style="--left:14%;--cd:10s;--delay:2s;"></div>
+<div class="circuit-line circuit-v" style="--left:49%;--cd:8s;--delay:0s;opacity:0.4;"></div>
+<div class="circuit-line circuit-v" style="--left:83%;--cd:11s;--delay:4s;"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="pt" style="left:7%;top:19%;width:4px;height:4px;background:#2CB8A3;--pf:5s;--pd:0s;--tx:24px;--ty:-34px;"></div>
+<div class="pt" style="left:91%;top:28%;width:3px;height:3px;background:#C9933A;--pf:7s;--pd:1s;--tx:-20px;--ty:-24px;"></div>
+<div class="pt" style="left:19%;top:74%;width:5px;height:5px;background:#E8B96A;--pf:6s;--pd:2s;--tx:28px;--ty:-38px;"></div>
+<div class="pt" style="left:74%;top:68%;width:3px;height:3px;background:#2CB8A3;--pf:8s;--pd:0.5s;--tx:-14px;--ty:-28px;"></div>
+<div class="pt" style="left:49%;top:9%;width:4px;height:4px;background:#7090FF;--pf:5.5s;--pd:3s;--tx:10px;--ty:18px;"></div>
+<div class="dn" style="left:5%;top:40%;color:#2CB8A3;background:#2CB8A3;--nf:5s;--nd:0s;--nx:14px;--ny:-18px;"></div>
+<div class="dn" style="left:87%;top:54%;color:#C9933A;background:#C9933A;--nf:6s;--nd:1s;--nx:-10px;--ny:-14px;"></div>
+<div class="content">
+  <div class="logo-ring-wrap">
+    <div class="logo-ring">
+      <div class="logo-inner">
+        <img src="https://res.cloudinary.com/dxvfabxw8/image/upload/v1772831186/logo_zqzkzj.png" alt="Soft Tech Group"
+             onerror="this.style.display='none';document.getElementById('fb').style.display='flex'"/>
+        <div id="fb" style="display:none;align-items:center;justify-content:center;">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="4" y="4" width="13" height="13" rx="3" fill="#C9933A"/>
+            <rect x="23" y="4" width="13" height="13" rx="3" fill="#2CB8A3"/>
+            <rect x="4" y="23" width="13" height="13" rx="3" fill="#2CB8A3"/>
+            <rect x="23" y="23" width="13" height="13" rx="3" fill="#C9933A"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="eyebrow">Enterprise AI</div>
+  <div class="divider"></div>
+  <h1 class="title">AI in<br/><span class="gold">Execution</span></h1>
+  <div class="t-underline"></div>
+  <div class="tags">
+    <span class="tag">Strategic Deployment</span>
+    <span class="tag">Enterprise Architecture</span>
+    <span class="tag">Intelligent Operations</span>
+  </div>
+</div>
+</body>
+</html>
